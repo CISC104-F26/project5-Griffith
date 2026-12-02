@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://c6gcmv53cdd2s"]
+
+[ext_resource type="Script" uid="uid://24tcplupgwcf" path="res://StartButton.gd" id="1_m625n"]
+[ext_resource type="Script" uid="uid://cg7ars5qka61o" path="res://QuitGameButton.gd" id="2_wugcc"]
+[ext_resource type="Script" uid="uid://bmf5abfvrwi4g" path="res://menu_button.gd" id="3_gtid3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_otjlk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ra2i3"]
+
+[node name="Control" type="Control" unique_id=382817714]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=713746742]
+modulate = Color(0.5771632, 0.23366134, 1.3786687, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.26700002
+anchor_top = 0.694
+anchor_right = 0.26700002
+anchor_bottom = 0.694
+offset_left = -213.58401
+offset_top = -148.712
+offset_right = 2.4160461
+offset_bottom = -49.712006
+theme_override_font_sizes/font_size = 66
+text = "Begin?"
+script = ExtResource("1_m625n")
+
+[node name="Button2" type="Button" parent="." unique_id=1436922993]
+modulate = Color(0.5771632, 0.23366134, 1.3786687, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.26700002
+anchor_top = 0.694
+anchor_right = 0.26700002
+anchor_bottom = 0.694
+offset_left = -214.58401
+offset_top = -36.712006
+offset_right = 1.4159851
+offset_bottom = 62.287994
+theme_override_font_sizes/font_size = 66
+text = "End?"
+script = ExtResource("2_wugcc")
+
+[node name="MenuButton" type="MenuButton" parent="." unique_id=1479929830]
+modulate = Color(0.724, 0.31, 1, 1)
+layout_mode = 0
+offset_left = 530.0
+offset_top = 345.0
+offset_right = 847.0
+offset_bottom = 468.0
+theme_override_font_sizes/font_size = 53
+text = "Go to Level:"
+alignment = 0
+script = ExtResource("3_gtid3")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="MenuButton" unique_id=1988651099]
+modulate = Color(0.15, 0.15, 0.15, 1)
+z_index = -1
+position = Vector2(154, 63)
+scale = Vector2(324.54764, -93.00245)
+mesh = SubResource("BoxMesh_otjlk")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=816041489]
+modulate = Color(0.15505837, 0.034499995, 0.23, 1)
+z_index = -2
+position = Vector2(578, 326)
+scale = Vector2(1152, 648)
+mesh = SubResource("BoxMesh_ra2i3")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]

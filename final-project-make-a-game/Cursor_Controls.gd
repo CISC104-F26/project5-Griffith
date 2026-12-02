@@ -44,5 +44,4 @@ func _physics_process(delta: float) -> void:
 	
 
 
-func _on_resetting_barriers_body_entered(body: Node2D) -> void:
-	Input.warp_mouse(Vector2(1000,500))
+	

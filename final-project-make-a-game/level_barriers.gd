@@ -10,3 +10,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 	
+
+
+func _on_body_entered(body: Node2D) -> void:
+	Input.warp_mouse(Vector2(1000,500))

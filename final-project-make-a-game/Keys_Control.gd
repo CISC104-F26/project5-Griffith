@@ -26,8 +26,8 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction:
 		velocity.x = direction * SPEED
-	#else:
-		#velocity.x = move_toward(velocity.x, 0, SPEED)
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
 		
 	
@@ -47,13 +47,10 @@ func _physics_process(delta: float) -> void:
 		scale.x = .75
 		SPEED = 300.0
 	
-	if Input.is_action_just_pressed("change_scene"):
-		get_tree().change_scene_to_file("res://scene_2.tscn")
+
 	if Input.is_action_just_pressed("reload_scene"):
 		get_tree().reload_current_scene()
-		Input.warp_mouse(Vector2(600,300))
-	if Input.is_action_just_pressed("change_scene"):
-		get_tree().change_scene_to_file("res://1st_scene.tscn")
+	
 	
 	if Input.is_action_just_pressed("Tutorial_Level"):
 		get_tree().change_scene_to_file("res://Tutorials.tscn")
@@ -66,6 +63,7 @@ func _physics_process(delta: float) -> void:
 	
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	MOTION_MODE_FLOATING 
+	
 
 	
 	

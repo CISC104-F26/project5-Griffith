@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://d1jvuqgayv386"]
+
+[ext_resource type="Script" uid="uid://c2pud2f8vbunb" path="res://level_barriers.gd" id="1_jyudl"]
+[ext_resource type="PackedScene" uid="uid://cpp4ukqxpph67" path="res://WASD_Model.tscn" id="2_3djxs"]
+[ext_resource type="PackedScene" uid="uid://cn30os0lpab5y" path="res://Cursor_Model.tscn" id="3_rlddw"]
+[ext_resource type="Script" uid="uid://dmkgogiaa7nfu" path="res://L2O1.gd" id="5_1n7cm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_kgqac"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oyhbj"]
+size = Vector2(4.4518604, 21.404816)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ra2i3"]
+size = Vector2(128, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p4ecc"]
+size = Vector2(4.4518604, 21.404816)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vx6px"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kgqac"]
+size = Vector2(27.835815, 354)
+
+[node name="Node2D" type="Node2D" unique_id=1377237781]
+metadata/_edit_horizontal_guides_ = [-751.0]
+
+[node name="Level_Barrier" type="StaticBody2D" parent="." unique_id=1831083653]
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="Level_Barrier" unique_id=464316409]
+position = Vector2(7.000001, 325)
+rotation = 3.1415927
+scale = Vector2(15, 650)
+mesh = SubResource("BoxMesh_kgqac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level_Barrier" unique_id=120826815]
+position = Vector2(7, 325)
+scale = Vector2(3.4, 30.367)
+shape = SubResource("RectangleShape2D_oyhbj")
+
+[node name="Level_Barrier2" type="StaticBody2D" parent="." unique_id=2139399616]
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="Level_Barrier2" unique_id=878904118]
+position = Vector2(209, 189)
+rotation = 3.1415927
+scale = Vector2(128.37985, 22.867428)
+mesh = SubResource("BoxMesh_kgqac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level_Barrier2" unique_id=151965526]
+position = Vector2(209, 189)
+shape = SubResource("RectangleShape2D_ra2i3")
+
+[node name="Resetting_Barriers" type="Area2D" parent="." unique_id=1422235994]
+position = Vector2(3, 651)
+script = ExtResource("1_jyudl")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Resetting_Barriers" unique_id=370559304]
+position = Vector2(1.0001221, -323.99997)
+scale = Vector2(3.4, 30.367)
+shape = SubResource("RectangleShape2D_p4ecc")
+
+[node name="WASD" parent="." unique_id=1935499712 instance=ExtResource("2_3djxs")]
+position = Vector2(210, 123)
+scale = Vector2(0.75, 0.75)
+
+[node name="Cursor" parent="." unique_id=1411250560 instance=ExtResource("3_rlddw")]
+position = Vector2(208, 303)
+scale = Vector2(0.75, 0.75)
+
+[node name="O1" type="Area2D" parent="." unique_id=1975125055]
+position = Vector2(1006, 480)
+script = ExtResource("5_1n7cm")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="O1" unique_id=714585931]
+position = Vector2(-0.16418457, -304.91202)
+scale = Vector2(29.671675, 354.17596)
+mesh = SubResource("BoxMesh_vx6px")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="O1" unique_id=510410900]
+position = Vector2(-0.16418457, 312.08795)
+scale = Vector2(29.671675, 354.17596)
+mesh = SubResource("BoxMesh_vx6px")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="O1" unique_id=558513710]
+position = Vector2(0.9179077, -304.91202)
+shape = SubResource("RectangleShape2D_kgqac")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="O1" unique_id=529273109]
+position = Vector2(1, 312)
+shape = SubResource("RectangleShape2D_kgqac")
+
+[connection signal="body_entered" from="Resetting_Barriers" to="Cursor" method="_on_resetting_barriers_body_entered"]
+[connection signal="body_entered" from="O1" to="O1" method="_on_body_entered"]

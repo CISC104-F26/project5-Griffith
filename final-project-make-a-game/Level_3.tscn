@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://btvciq0rk356e"]
+
+[ext_resource type="PackedScene" uid="uid://cpp4ukqxpph67" path="res://WASD_Model.tscn" id="1_bxfwq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ra2i3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ra2i3"]
+size = Vector2(604.4375, 17.5)
+
+[sub_resource type="SphereMesh" id="SphereMesh_bxfwq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_waryd"]
+radius = 50.01
+
+[sub_resource type="SphereMesh" id="SphereMesh_qulvd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4qbfe"]
+radius = 50.0
+
+[node name="Node2D" type="Node2D" unique_id=1104689563]
+metadata/_edit_horizontal_guides_ = [-264.0]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=564936126]
+position = Vector2(304, 632)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D" unique_id=1719016653]
+scale = Vector2(-604.6346, 17.385418)
+mesh = SubResource("BoxMesh_ra2i3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=491717155]
+position = Vector2(0.21875, 0)
+shape = SubResource("RectangleShape2D_ra2i3")
+
+[node name="WASD" parent="." unique_id=1935499712 instance=ExtResource("1_bxfwq")]
+position = Vector2(70, 532)
+scale = Vector2(0.75, 0.75)
+
+[node name="Camera2D" type="Camera2D" parent="WASD" unique_id=1423790388]
+
+[node name="Exits" type="Area2D" parent="." unique_id=1932262449]
+modulate = Color(0.078431375, 1, 0.5058824, 1)
+position = Vector2(1082, 271)
+
+[node name="Keys_Exit" type="MeshInstance2D" parent="Exits" unique_id=1654308058]
+scale = Vector2(100, 100)
+mesh = SubResource("SphereMesh_bxfwq")
+
+[node name="Keys_Exit_Area" type="CollisionShape2D" parent="Exits" unique_id=707247386]
+shape = SubResource("CircleShape2D_waryd")
+
+[node name="Cursor_Exit" type="MeshInstance2D" parent="Exits" unique_id=49020491]
+position = Vector2(-390.99997, 0)
+scale = Vector2(100, 100)
+mesh = SubResource("SphereMesh_qulvd")
+
+[node name="Keys_Exit_Area2" type="CollisionShape2D" parent="Exits" unique_id=457640432]
+position = Vector2(-391, 0)
+shape = SubResource("CircleShape2D_4qbfe")

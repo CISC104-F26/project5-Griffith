@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://calv3ammf552e"]
+
+[node name="Node2D" type="Node2D" unique_id=640804412]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1126736929]
+offset_right = 788.0
+offset_bottom = 550.0
+theme_override_font_sizes/normal_font_size = 46
+text = "split between two scenes
+button to swap POV
+join together in end 
+big level"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=806876395]
+position = Vector2(857, 166)
+zoom = Vector2(1.93, 1.93)

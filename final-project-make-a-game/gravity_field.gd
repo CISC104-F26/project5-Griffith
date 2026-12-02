@@ -12,10 +12,14 @@ func _process(delta: float) -> void:
 		#gravity = -9999.0
 	#else:
 		#gravity = 980.0
+	pass
 		
-		
-	#global_position = get_global_mouse_position()
-	if Input.is_action_pressed("combine"):
-		$Field.scale = Vector2(40, 40)
-	else:
-		$Field.scale = Vector2(0.1, 0.1)
+	#if Input.is_action_pressed("combine"):
+		#$Field.scale = Vector2(40, 40)
+	#else:
+		#$Field.scale = Vector2(0.1, 0.1)
+
+
+func _on_body_entered(body: Node2D) -> void:
+	pass
+	
