@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://brpx2qmbm03nd"]
+
+[node name="Node2D" type="Node2D" unique_id=2137879980]
+
+[node name="CursorCam" type="Camera2D" parent="." unique_id=371727778]
+position = Vector2(885, 149)
+zoom = Vector2(2.165, 2.165)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1113903187]
+scale = Vector2(1.4285712, 1.4285712)
+zoom = Vector2(4.04, 4.04)

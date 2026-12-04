@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://kfiytot3hkkn" path="res://big_red_button.gd" id="5_ly6h1"]
 [ext_resource type="Script" uid="uid://cf6l8h6hgfo7h" path="res://big_green_button.gd" id="6_hy7jq"]
 [ext_resource type="Script" uid="uid://b4xngpfxg441b" path="res://big_blue_button.gd" id="7_02vam"]
+[ext_resource type="Script" uid="uid://dcfdca7547uhk" path="res://ElevatorL5_1.gd" id="10_hshm6"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_a5s0c"]
 
@@ -65,28 +66,50 @@ size = Vector2(613, 18)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8q5v6"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4gaj"]
+size = Vector2(71.30513, 14.125002)
+
 [sub_resource type="BoxMesh" id="BoxMesh_6m728"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_e7vid"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_4liu5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a5s0c"]
+size = Vector2(118.999985, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2qufo"]
+size = Vector2(119, 3)
+
 [node name="Level_4" type="Node2D" unique_id=1703054358]
 
 [node name="LevelTitle" type="RichTextLabel" parent="." unique_id=246560749]
-offset_left = 624.0
+offset_left = 562.0
 offset_top = 443.0
-offset_right = 796.0
+offset_right = 755.0
 offset_bottom = 589.0
-text = "Level 4: Hm, must've forgot the lighting here. 
+text = "Level 4: Hm, forgot to hit the light switch. Could you find it?
 
-Have this for Now! (Right Click)"
+Have this for Now! Good Luck! (Right Click)"
+horizontal_alignment = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1958753984]
+offset_left = 135.0
+offset_top = 451.0
+offset_right = 264.0
+offset_bottom = 560.0
+text = "There's no monsters or anything in here, I promise."
+horizontal_alignment = 1
 
 [node name="Darkness" type="CanvasModulate" parent="." unique_id=279885490]
+visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="Background" type="MeshInstance2D" parent="." unique_id=940369810]
+visible = false
 modulate = Color(0.05018666, 0.011199999, 0.08, 1)
 z_index = -5
-position = Vector2(583.5, 387.5)
+position = Vector2(590.00006, 391)
 scale = Vector2(2133.0002, 1383)
 mesh = SubResource("BoxMesh_a5s0c")
 
@@ -98,16 +121,16 @@ offset_bottom = 73.0
 text = "Off"
 
 [node name="WASD" parent="." unique_id=1935499712 instance=ExtResource("3_xb7j6")]
-position = Vector2(492, 567)
-scale = Vector2(0.75, 0.75)
+position = Vector2(438, 597)
+scale = Vector2(0.5, 0.5)
 
 [node name="Camera2D" type="Camera2D" parent="WASD" unique_id=822528044]
 zoom = Vector2(1.665, 1.665)
 script = ExtResource("2_02vam")
 
 [node name="Cursor" parent="." unique_id=1411250560 instance=ExtResource("4_7u8b5")]
-position = Vector2(489, 466)
-scale = Vector2(0.75, 0.75)
+position = Vector2(439, 488)
+scale = Vector2(0.5, 0.5)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1622437042]
 position = Vector2(935, 123)
@@ -117,7 +140,7 @@ script = ExtResource("3_hy7jq")
 
 [node name="Flashlight" type="PointLight2D" parent="." unique_id=1791646670]
 unique_name_in_owner = true
-position = Vector2(704.00006, 516.00006)
+position = Vector2(577, 599)
 scale = Vector2(0.321, 0.318)
 texture = ExtResource("1_eklgh")
 script = ExtResource("2_xb7j6")
@@ -208,7 +231,7 @@ shape = SubResource("RectangleShape2D_4liu5")
 
 [node name="BigBlueButton" type="Area2D" parent="." unique_id=393013296]
 z_index = -1
-position = Vector2(1029, 347)
+position = Vector2(651, 165)
 script = ExtResource("7_02vam")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="BigBlueButton" unique_id=125769654]
@@ -285,14 +308,26 @@ position = Vector2(939, 251.49)
 scale = Vector2(427.99994, 18)
 mesh = SubResource("BoxMesh_2qufo")
 
-[node name="MeshInstance2D5" type="MeshInstance2D" parent="StaticBody2D2" unique_id=1285038878]
-position = Vector2(1045, 93.67151)
-scale = Vector2(216.885, 18)
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="StaticBody2D2" unique_id=1227795029]
+position = Vector2(716.334, 182.23969)
+rotation = -3.1415925
+scale = Vector2(18, -156.5078)
+mesh = SubResource("BoxMesh_wcjoi")
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="StaticBody2D2" unique_id=94300336]
+position = Vector2(939, 251.49)
+scale = Vector2(427.99994, 18)
+polygon = PackedVector2Array(0.49766374, 0.47277737, -0.5397197, 0.47277737, -0.5397197, -7.1938896, -1.009346, -7.1938896, -1.009346, -8.19389, -0.5000001, -8.19389, -0.5000001, -0.4716673, 0.49766374, -0.4716673)
+
+[node name="MeshInstance2D9" type="MeshInstance2D" parent="StaticBody2D2" unique_id=1023994300]
+position = Vector2(458.00003, 393)
+scale = Vector2(660.00006, 18)
 mesh = SubResource("BoxMesh_2qufo")
 
-[node name="MeshInstance2D3" type="MeshInstance2D" parent="StaticBody2D2" unique_id=1227795029]
-position = Vector2(716.3339, 182.23967)
-scale = Vector2(-18, 156.50781)
+[node name="MeshInstance2D4" type="MeshInstance2D" parent="StaticBody2D2/MeshInstance2D9" unique_id=320256956]
+position = Vector2(0.5095996, 1.6027788)
+rotation = -3.1415875
+scale = Vector2(0.029, -4.208891)
 mesh = SubResource("BoxMesh_wcjoi")
 
 [node name="GreenMazeWall" type="MeshInstance2D" parent="StaticBody2D2" unique_id=51317470]
@@ -351,10 +386,34 @@ position = Vector2(1115.6537, 155.00002)
 scale = Vector2(71.30758, 14.264)
 mesh = SubResource("BoxMesh_8q5v6")
 
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=720820887]
+position = Vector2(1115.6526, 154.9375)
+shape = SubResource("RectangleShape2D_g4gaj")
+
 [node name="MeshInstance2D11" type="MeshInstance2D" parent="StaticBody2D2" unique_id=497810978]
 position = Vector2(943.9999, 62)
 scale = Vector2(14.831595, 47.391502)
 mesh = SubResource("BoxMesh_6m728")
+
+[node name="MeshInstance2D17" type="MeshInstance2D" parent="StaticBody2D2" unique_id=818793909]
+position = Vector2(917.00006, 94.00001)
+scale = Vector2(40.653797, 14.264)
+mesh = SubResource("BoxMesh_10lb0")
+
+[node name="MeshInstance2D5" type="MeshInstance2D" parent="StaticBody2D2" unique_id=1285038878]
+position = Vector2(1045, 93.67151)
+scale = Vector2(216.885, 18)
+mesh = SubResource("BoxMesh_2qufo")
+
+[node name="MeshInstance2D15" type="MeshInstance2D" parent="StaticBody2D2" unique_id=172965609]
+position = Vector2(944.41, 126)
+scale = Vector2(15.707883, 49.918495)
+mesh = SubResource("BoxMesh_sac2q")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D2" unique_id=1640672664]
+position = Vector2(944.41, 126)
+scale = Vector2(15.707883, 49.918495)
+polygon = PackedVector2Array(-0.4717369, 0.4807837, 0.48319626, 0.4807837, 0.48319626, -0.4807837, 13.279324, -0.4807837, 13.279324, -0.8213389, 0.4195366, -0.8213389, 0.4195366, -1.742841, -0.4717369, -1.742841, -0.4717369, -0.7812736, -3.0182304, -0.7812736, -3.0182304, -0.50081635, -0.4717369, -0.50081635)
 
 [node name="MeshInstance2D13" type="MeshInstance2D" parent="StaticBody2D2" unique_id=30802244]
 modulate = Color(0.71, 0.36209998, 0.36209998, 1)
@@ -363,17 +422,30 @@ scale = Vector2(14.831595, 39.409725)
 skew = -0.07853982
 mesh = SubResource("BoxMesh_e7vid")
 
-[node name="MeshInstance2D15" type="MeshInstance2D" parent="StaticBody2D2" unique_id=172965609]
-position = Vector2(944.41, 126)
-scale = Vector2(15.707883, 49.918495)
-mesh = SubResource("BoxMesh_sac2q")
+[node name="Elevator" type="StaticBody2D" parent="." unique_id=392056003]
+unique_name_in_owner = true
+position = Vector2(49, 618)
 
-[node name="MeshInstance2D17" type="MeshInstance2D" parent="StaticBody2D2" unique_id=818793909]
-position = Vector2(917.00006, 94.00001)
-scale = Vector2(40.653797, 14.264)
-mesh = SubResource("BoxMesh_10lb0")
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Elevator" unique_id=256103741]
+position = Vector2(10.5, 2.835022)
+scale = Vector2(119.000015, 17.999996)
+mesh = SubResource("BoxMesh_4liu5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Elevator" unique_id=394692366]
+position = Vector2(10.5, 3)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_a5s0c")
+
+[node name="Area2D" type="Area2D" parent="Elevator" unique_id=1326225619]
+script = ExtResource("10_hshm6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Elevator/Area2D" unique_id=72805898]
+position = Vector2(10.5, -8.5)
+shape = SubResource("RectangleShape2D_2qufo")
 
 [connection signal="body_entered" from="Flashlight/Area2D" to="Flashlight" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="BigRedButton" to="BigRedButton" method="_on_body_entered"]
 [connection signal="body_entered" from="BigGreenButton" to="BigGreenButton" method="_on_body_entered"]
 [connection signal="body_entered" from="BigBlueButton" to="BigBlueButton" method="_on_body_entered"]
+[connection signal="body_entered" from="Elevator/Area2D" to="Elevator/Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Elevator/Area2D" to="Elevator/Area2D" method="_on_body_exited"]

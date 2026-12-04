@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://d03q6jypwpe1b" path="res://Node_Selector.gd" id="8_tedvs"]
 [ext_resource type="Script" uid="uid://dts0krixpopgs" path="res://cursor_right.gd" id="8_yaehp"]
 [ext_resource type="Script" uid="uid://hdih1wixmhtd" path="res://moving_node_7.gd" id="9_mc16d"]
+[ext_resource type="Script" uid="uid://cfw65yu18yokr" path="res://Both_Exits.gd" id="12_6eo5x"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_mmt5b"]
 
@@ -456,23 +457,24 @@ unique_name_in_owner = true
 position = Vector2(106.00003, 561)
 scale = Vector2(0.75, 0.75)
 
-[node name="Exits" type="Area2D" parent="." unique_id=1666162589]
+[node name="KeysExit" type="Area2D" parent="." unique_id=1666162589]
 modulate = Color(0.078431375, 1, 0.5058824, 1)
 position = Vector2(1082, 271)
+script = ExtResource("12_6eo5x")
 
-[node name="Keys_Exit" type="MeshInstance2D" parent="Exits" unique_id=1526482468]
+[node name="Keys_Exit" type="MeshInstance2D" parent="KeysExit" unique_id=1526482468]
 scale = Vector2(100, 100)
 mesh = SubResource("SphereMesh_ra2i3")
 
-[node name="Keys_Exit_Area" type="CollisionShape2D" parent="Exits" unique_id=1105432280]
+[node name="Keys_Exit_Area" type="CollisionShape2D" parent="KeysExit" unique_id=1105432280]
 shape = SubResource("CircleShape2D_g4gaj")
 
-[node name="Cursor_Exit" type="MeshInstance2D" parent="Exits" unique_id=1127403945]
-position = Vector2(-390.99997, 0)
+[node name="Cursor_Exit" type="MeshInstance2D" parent="KeysExit" unique_id=1127403945]
+position = Vector2(-391, 0)
 scale = Vector2(100, 100)
 mesh = SubResource("SphereMesh_g4gaj")
 
-[node name="Keys_Exit_Area2" type="CollisionShape2D" parent="Exits" unique_id=1902910276]
+[node name="Keys_Exit_Area2" type="CollisionShape2D" parent="KeysExit" unique_id=1902910276]
 position = Vector2(-391, 0)
 shape = SubResource("CircleShape2D_ra2i3")
 
